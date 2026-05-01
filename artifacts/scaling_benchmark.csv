@@ -1,0 +1,7 @@
+profile,users,departments,projects,documents,query,iterations,mean_ms,median_ms,min_ms,max_ms,result_count
+small,20,5,20,200,read_all_accessible,5,5.258,4.696,4.271,6.863,20
+small,20,5,20,200,selective_type_filter,5,4.448,4.044,3.562,6.008,10
+small,20,5,20,200,point_lookup_denied,5,2.189,2.413,1.522,2.835,0
+medium,100,10,100,2000,read_all_accessible,5,41.335,42.811,32.188,51.990,40
+medium,100,10,100,2000,selective_type_filter,5,16.037,13.869,10.464,29.775,20
+medium,100,10,100,2000,point_lookup_denied,5,1.823,1.734,1.350,2.205,0

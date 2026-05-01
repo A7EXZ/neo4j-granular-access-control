@@ -1,0 +1,11 @@
+name,series,iterations_per_series,proxy_overhead_mean_pct,proxy_overhead_stddev_pct,proxy_overhead_min_pct,proxy_overhead_max_pct,proxy_overhead_mean_abs_ms,proxy_overhead_max_abs_ms,mean_meets_20pct_proxy_overhead
+alice_read_all,3,30,8.41,6.37,1.05,12.16,0.157,0.236,True
+boss_read_all,3,30,3.08,7.44,-5.31,8.88,0.051,0.199,True
+bob_read_personal,3,30,-0.56,0.66,-1.21,0.11,-0.011,0.002,True
+charlie_point_lookup_allowed,3,30,4.35,2.48,1.87,6.83,0.069,0.103,True
+alice_point_lookup_denied,3,30,-6.01,3.90,-9.96,-2.17,-0.099,-0.036,True
+unknown_read_denied,3,30,5.14,2.74,2.97,8.22,0.068,0.109,True
+boss_count_documents,3,30,84.37,11.99,71.73,95.57,1.564,1.788,False
+bob_projected_ids,3,30,7.42,3.12,5.52,11.02,0.152,0.220,True
+alice_technical_filter,3,30,-0.26,10.00,-11.62,7.18,-0.014,0.124,True
+compliance_no_read_policy,3,30,3.69,1.68,2.12,5.46,0.051,0.070,True

@@ -1,0 +1,11 @@
+name,category,user_id,iterations,raw_direct_mean_ms,raw_direct_median_ms,raw_direct_p95_ms,raw_direct_stddev_ms,secured_direct_mean_ms,secured_direct_median_ms,secured_direct_p95_ms,secured_direct_stddev_ms,proxy_mean_ms,proxy_median_ms,proxy_p95_ms,proxy_stddev_ms,security_cost_pct,proxy_overhead_pct,meets_20pct_proxy_overhead
+alice_read_all,positive_read,alice_it,50,2.015,1.892,2.996,0.682,2.078,1.800,3.037,0.786,2.003,1.813,3.326,0.569,3.12,-3.61,True
+boss_read_all,positive_read,boss_ceo,50,1.658,1.609,2.083,0.230,1.862,1.850,2.312,0.240,1.902,1.799,2.376,0.308,12.31,2.16,True
+bob_read_personal,positive_read_with_where,bob_hr,50,1.344,1.326,1.814,0.280,1.513,1.500,2.040,0.384,1.535,1.528,2.077,0.335,12.56,1.44,True
+charlie_point_lookup_allowed,point_lookup_allowed,charlie_fin,50,1.256,1.107,1.886,0.373,1.355,1.335,2.048,0.404,1.355,1.275,2.140,0.410,7.83,0.03,True
+alice_point_lookup_denied,point_lookup_denied,alice_it,50,1.124,1.060,1.569,0.297,1.030,1.001,1.406,0.239,1.129,1.097,1.544,0.226,-8.31,9.60,True
+unknown_read_denied,negative_read,unknown_user,50,1.437,1.292,2.202,0.388,1.125,0.985,1.534,0.867,1.120,1.012,1.819,0.360,-21.67,-0.52,True
+boss_count_documents,aggregate_read,boss_ceo,50,1.300,1.189,1.901,0.331,1.588,1.594,2.144,0.364,1.634,1.518,2.629,0.491,22.17,2.86,True
+bob_projected_ids,projection_read,bob_hr,50,1.541,1.522,2.017,0.290,1.511,1.425,2.171,0.387,1.531,1.426,2.303,0.386,-1.97,1.34,True
+alice_technical_filter,selective_read,alice_it,50,1.347,1.256,2.035,0.312,1.565,1.524,2.146,0.317,1.553,1.446,2.008,0.329,16.13,-0.73,True
+compliance_no_read_policy,negative_read,clara_compliance,50,1.383,1.282,1.978,0.339,0.967,0.958,1.322,0.242,1.006,1.004,1.384,0.210,-30.06,3.98,True

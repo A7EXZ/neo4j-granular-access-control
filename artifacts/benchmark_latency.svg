@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="750" viewBox="0 0 1300 750">
+<style>text{font-family:Arial,sans-serif;font-size:13px;fill:#000}.title{font-size:22px;font-weight:bold}.legend{font-size:14px}</style>
+<rect x="0" y="0" width="1300" height="750" fill="#fff"/>
+<text class="title" x="24" y="34">Сравнение задержек выполнения запросов</text>
+<rect x="690" y="18" width="18" height="18" fill="#8e8e8e"/>
+<text class="legend" x="714" y="32">без политик</text>
+<rect x="880" y="18" width="18" height="18" fill="#27ae60"/>
+<text class="legend" x="904" y="32">защищенный запрос</text>
+<rect x="1070" y="18" width="18" height="18" fill="#2f80ed"/>
+<text class="legend" x="1094" y="32">через прокси</text>
+<text x="20" y="98">alice_read_all</text>
+<rect x="260" y="70" width="872.7" height="12" fill="#8e8e8e"/>
+<text x="1140.7" y="81">2.02 мс</text>
+<rect x="260" y="86" width="900.0" height="12" fill="#27ae60"/>
+<text x="1168.0" y="97">2.08 мс</text>
+<rect x="260" y="102" width="867.5" height="12" fill="#2f80ed"/>
+<text x="1135.5" y="113">2.00 мс</text>
+<text x="20" y="160">boss_read_all</text>
+<rect x="260" y="132" width="718.1" height="12" fill="#8e8e8e"/>
+<text x="986.1" y="143">1.66 мс</text>
+<rect x="260" y="148" width="806.4" height="12" fill="#27ae60"/>
+<text x="1074.4" y="159">1.86 мс</text>
+<rect x="260" y="164" width="823.8" height="12" fill="#2f80ed"/>
+<text x="1091.8" y="175">1.90 мс</text>
+<text x="20" y="222">bob_read_personal</text>
+<rect x="260" y="194" width="582.1" height="12" fill="#8e8e8e"/>
+<text x="850.1" y="205">1.34 мс</text>
+<rect x="260" y="210" width="655.3" height="12" fill="#27ae60"/>
+<text x="923.3" y="221">1.51 мс</text>
+<rect x="260" y="226" width="664.8" height="12" fill="#2f80ed"/>
+<text x="932.8" y="237">1.53 мс</text>
+<text x="20" y="284">charlie_point_lookup_allowed</text>
+<rect x="260" y="256" width="544.0" height="12" fill="#8e8e8e"/>
+<text x="812.0" y="267">1.26 мс</text>
+<rect x="260" y="272" width="586.9" height="12" fill="#27ae60"/>
+<text x="854.9" y="283">1.35 мс</text>
+<rect x="260" y="288" width="586.9" height="12" fill="#2f80ed"/>
+<text x="854.9" y="299">1.35 мс</text>
+<text x="20" y="346">alice_point_lookup_denied</text>
+<rect x="260" y="318" width="486.8" height="12" fill="#8e8e8e"/>
+<text x="754.8" y="329">1.12 мс</text>
+<rect x="260" y="334" width="446.1" height="12" fill="#27ae60"/>
+<text x="714.1" y="345">1.03 мс</text>
+<rect x="260" y="350" width="489.0" height="12" fill="#2f80ed"/>
+<text x="757.0" y="361">1.13 мс</text>
+<text x="20" y="408">unknown_read_denied</text>
+<rect x="260" y="380" width="622.4" height="12" fill="#8e8e8e"/>
+<text x="890.4" y="391">1.44 мс</text>
+<rect x="260" y="396" width="487.2" height="12" fill="#27ae60"/>
+<text x="755.2" y="407">1.12 мс</text>
+<rect x="260" y="412" width="485.1" height="12" fill="#2f80ed"/>
+<text x="753.1" y="423">1.12 мс</text>
+<text x="20" y="470">boss_count_documents</text>
+<rect x="260" y="442" width="563.0" height="12" fill="#8e8e8e"/>
+<text x="831.0" y="453">1.30 мс</text>
+<rect x="260" y="458" width="687.8" height="12" fill="#27ae60"/>
+<text x="955.8" y="469">1.59 мс</text>
+<rect x="260" y="474" width="707.7" height="12" fill="#2f80ed"/>
+<text x="975.7" y="485">1.63 мс</text>
+<text x="20" y="532">bob_projected_ids</text>
+<rect x="260" y="504" width="667.4" height="12" fill="#8e8e8e"/>
+<text x="935.4" y="515">1.54 мс</text>
+<rect x="260" y="520" width="654.4" height="12" fill="#27ae60"/>
+<text x="922.4" y="531">1.51 мс</text>
+<rect x="260" y="536" width="663.1" height="12" fill="#2f80ed"/>
+<text x="931.1" y="547">1.53 мс</text>
+<text x="20" y="594">alice_technical_filter</text>
+<rect x="260" y="566" width="583.4" height="12" fill="#8e8e8e"/>
+<text x="851.4" y="577">1.35 мс</text>
+<rect x="260" y="582" width="677.8" height="12" fill="#27ae60"/>
+<text x="945.8" y="593">1.56 мс</text>
+<rect x="260" y="598" width="672.6" height="12" fill="#2f80ed"/>
+<text x="940.6" y="609">1.55 мс</text>
+<text x="20" y="656">compliance_no_read_policy</text>
+<rect x="260" y="628" width="599.0" height="12" fill="#8e8e8e"/>
+<text x="867.0" y="639">1.38 мс</text>
+<rect x="260" y="644" width="418.8" height="12" fill="#27ae60"/>
+<text x="686.8" y="655">0.97 мс</text>
+<rect x="260" y="660" width="435.7" height="12" fill="#2f80ed"/>
+<text x="703.7" y="671">1.01 мс</text>
+</svg>

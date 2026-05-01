@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="260" viewBox="0 0 950 260">
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+    <path d="M0,0 L0,6 L9,3 z" fill="#000"/>
+  </marker>
+</defs>
+<style>
+  rect { fill: #fff; stroke: #000; stroke-width: 1.5; }
+  .bg { stroke: none; }
+  line { stroke: #000; stroke-width: 1.5; }
+  text { font-family: "Times New Roman", serif; font-size: 18px; fill: #000; }
+  .small { font-size: 14px; }
+  .title { font-size: 20px; font-weight: bold; }
+</style>
+<rect class="bg" x="0" y="0" width="950" height="260"/>
+<rect x="40" y="95" width="140" height="70" rx="0" ry="0"/><text x="110.0" y="119.0" text-anchor="middle" dominant-baseline="middle">Пользователь</text><text x="110.0" y="141.0" text-anchor="middle" dominant-baseline="middle">User</text><line x1="180" y1="130" x2="260" y2="130" marker-end="url(#arrow)"/><text x="220.0" y="122.0" text-anchor="middle" class="small">HAS_ROLE</text><rect x="260" y="95" width="140" height="70" rx="0" ry="0"/><text x="330.0" y="119.0" text-anchor="middle" dominant-baseline="middle">Роль</text><text x="330.0" y="141.0" text-anchor="middle" dominant-baseline="middle">Role</text><line x1="400" y1="130" x2="480" y2="130" marker-end="url(#arrow)"/><text x="440.0" y="122.0" text-anchor="middle" class="small">ALLOWS</text><rect x="480" y="95" width="150" height="70" rx="0" ry="0"/><text x="555.0" y="119.0" text-anchor="middle" dominant-baseline="middle">Политика</text><text x="555.0" y="141.0" text-anchor="middle" dominant-baseline="middle">Policy</text><line x1="630" y1="115" x2="720" y2="75" marker-end="url(#arrow)"/><text x="675.0" y="87.0" text-anchor="middle" class="small">APPLIES_TO</text><rect x="720" y="40" width="160" height="70" rx="0" ry="0"/><text x="800.0" y="64.0" text-anchor="middle" dominant-baseline="middle">Цель</text><text x="800.0" y="86.0" text-anchor="middle" dominant-baseline="middle">Target</text><line x1="630" y1="145" x2="720" y2="185" marker-end="url(#arrow)"/><text x="675.0" y="157.0" text-anchor="middle" class="small">REQUIRES</text><rect x="720" y="150" width="160" height="70" rx="0" ry="0"/><text x="800.0" y="174.0" text-anchor="middle" dominant-baseline="middle">Паттерн</text><text x="800.0" y="196.0" text-anchor="middle" dominant-baseline="middle">Pattern</text>
+</svg>

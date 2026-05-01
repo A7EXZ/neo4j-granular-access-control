@@ -1,0 +1,87 @@
+# === Python ===
+# Локальные переменные окружения
+.env
+.env.*
+!.env.example
+
+# Виртуальное окружение
+venv/
+.venv/
+env/
+
+# Кешированные файлы Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+
+# Sphinx documentation
+docs/_build/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# === ANTLR ===
+# Сгенерированные парсеры и лексеры (для антлра версии)
+*.interp
+*.tokens
+/antlr-*-complete.jar
+/antlr4/*.py
+
+# === IDE ===
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# PyCharm
+.idea/
+*.iml
+
+# === Neo4j / Данные ===
+# Файлы данных, если они генерируются локально
+*.db/
+*.log
+
+# === Системные файлы ===
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
