@@ -22,7 +22,9 @@ def test_authorization_header_takes_precedence_over_debug_user_id():
 
 def test_invalid_jwt_signature_is_rejected():
     token = create_jwt("alice_it")
-    tampered_token = token[:-1] + ("a" if token[-1] != "a" else "b")
+    header, payload, signature = token.split(".")
+    tampered_signature = ("a" if signature[0] != "a" else "b") + signature[1:]
+    tampered_token = f"{header}.{payload}.{tampered_signature}"
 
     with pytest.raises(HTTPException):
         verify_jwt(tampered_token)

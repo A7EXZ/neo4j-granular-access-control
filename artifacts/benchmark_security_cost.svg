@@ -2,8 +2,6 @@
 <style>text{font-family:Arial,sans-serif;font-size:14px;fill:#000}.title{font-size:22px;font-weight:bold}.axis{stroke:#777}.bar{fill:#2f80ed}.limit{stroke:#d33;stroke-dasharray:6 4}</style>
 <rect x="0" y="0" width="1200" height="520" fill="#fff"/>
 <text class="title" x="24" y="34">Стоимость условий безопасности по сценариям</text>
-<line class="limit" x1="1035.8" y1="50" x2="1035.8" y2="490"/>
-<text x="1041.8" y="62">порог 20 %</text>
 <text x="20" y="89">alice_read_all</text>
 <rect x="260" y="70" width="121.0" height="28" fill="#2f80ed"/>
 <text x="389.0" y="89">3.12%</text>
@@ -17,21 +15,21 @@
 <rect x="260" y="190" width="303.7" height="28" fill="#2f80ed"/>
 <text x="571.7" y="209">7.83%</text>
 <text x="20" y="249">alice_point_lookup_denied</text>
-<rect x="260" y="230" width="1.0" height="28" fill="#2f80ed"/>
+<rect x="260" y="230" width="1.0" height="28" fill="#8e8e8e"/>
 <text x="269.0" y="249">-8.31%</text>
 <text x="20" y="289">unknown_read_denied</text>
-<rect x="260" y="270" width="1.0" height="28" fill="#2f80ed"/>
+<rect x="260" y="270" width="1.0" height="28" fill="#8e8e8e"/>
 <text x="269.0" y="289">-21.67%</text>
 <text x="20" y="329">boss_count_documents</text>
-<rect x="260" y="310" width="860.0" height="28" fill="#d33"/>
+<rect x="260" y="310" width="860.0" height="28" fill="#2f80ed"/>
 <text x="1128.0" y="329">22.17%</text>
 <text x="20" y="369">bob_projected_ids</text>
-<rect x="260" y="350" width="1.0" height="28" fill="#2f80ed"/>
+<rect x="260" y="350" width="1.0" height="28" fill="#8e8e8e"/>
 <text x="269.0" y="369">-1.97%</text>
 <text x="20" y="409">alice_technical_filter</text>
 <rect x="260" y="390" width="625.7" height="28" fill="#2f80ed"/>
 <text x="893.7" y="409">16.13%</text>
 <text x="20" y="449">compliance_no_read_policy</text>
-<rect x="260" y="430" width="1.0" height="28" fill="#2f80ed"/>
+<rect x="260" y="430" width="1.0" height="28" fill="#8e8e8e"/>
 <text x="269.0" y="449">-30.06%</text>
 </svg>

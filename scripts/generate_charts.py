@@ -37,7 +37,7 @@ def bar_svg(rows, value_key, title, output_path):
     top = 70
     height = top + len(rows) * (bar_height + gap) + 50
     values = [float(row[value_key]) for row in rows]
-    max_value = max(max(values), 20, 1)
+    max_value = max(max(values), 1)
     scale = (width - left - 80) / max_value
 
     lines = [
@@ -47,15 +47,11 @@ def bar_svg(rows, value_key, title, output_path):
         f'<text class="title" x="24" y="34">{title}</text>',
     ]
 
-    limit_x = left + 20 * scale
-    lines.append(f'<line class="limit" x1="{limit_x:.1f}" y1="50" x2="{limit_x:.1f}" y2="{height - 30}"/>')
-    lines.append(f'<text x="{limit_x + 6:.1f}" y="62">порог 20 %</text>')
-
     for index, row in enumerate(rows):
         y = top + index * (bar_height + gap)
         value = float(row[value_key])
         bar_width = max(value * scale, 1) if value > 0 else 1
-        color = "#2f80ed" if value <= 20 else "#d33"
+        color = "#2f80ed" if value >= 0 else "#8e8e8e"
         lines.append(f'<text x="20" y="{y + 19}">{row["name"]}</text>')
         lines.append(f'<rect x="{left}" y="{y}" width="{bar_width:.1f}" height="{bar_height}" fill="{color}"/>')
         lines.append(f'<text x="{left + bar_width + 8:.1f}" y="{y + 19}">{value:.2f}%</text>')

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+<rect width="100%" height="100%" fill="white"/>
+<text x="450.0" y="34" text-anchor="middle" font-family="Times New Roman" font-size="24">Задержка ответа при росте конкурентности</text>
+<line x1="90" y1="440" x2="860" y2="440" stroke="black"/>
+<line x1="90" y1="70" x2="90" y2="440" stroke="black"/>
+<text x="450.0" y="496" text-anchor="middle" font-family="Times New Roman" font-size="18">Число конкурентных клиентов</text>
+<text x="24" y="260.0" text-anchor="middle" transform="rotate(-90 24 260.0)" font-family="Times New Roman" font-size="18">Задержка, мс</text>
+<line x1="90.0" y1="440" x2="90.0" y2="446" stroke="black"/>
+<text x="90.0" y="466" text-anchor="middle" font-family="Times New Roman" font-size="14">1</text>
+<line x1="99.7" y1="440" x2="99.7" y2="446" stroke="black"/>
+<text x="99.7" y="466" text-anchor="middle" font-family="Times New Roman" font-size="14">5</text>
+<line x1="111.7" y1="440" x2="111.7" y2="446" stroke="black"/>
+<text x="111.7" y="466" text-anchor="middle" font-family="Times New Roman" font-size="14">10</text>
+<line x1="135.9" y1="440" x2="135.9" y2="446" stroke="black"/>
+<text x="135.9" y="466" text-anchor="middle" font-family="Times New Roman" font-size="14">20</text>
+<line x1="184.1" y1="440" x2="184.1" y2="446" stroke="black"/>
+<text x="184.1" y="466" text-anchor="middle" font-family="Times New Roman" font-size="14">40</text>
+<line x1="280.7" y1="440" x2="280.7" y2="446" stroke="black"/>
+<text x="280.7" y="466" text-anchor="middle" font-family="Times New Roman" font-size="14">80</text>
+<line x1="377.2" y1="440" x2="377.2" y2="446" stroke="black"/>
+<text x="377.2" y="466" text-anchor="middle" font-family="Times New Roman" font-size="14">120</text>
+<line x1="473.8" y1="440" x2="473.8" y2="446" stroke="black"/>
+<text x="473.8" y="466" text-anchor="middle" font-family="Times New Roman" font-size="14">160</text>
+<line x1="666.9" y1="440" x2="666.9" y2="446" stroke="black"/>
+<text x="666.9" y="466" text-anchor="middle" font-family="Times New Roman" font-size="14">240</text>
+<line x1="860.0" y1="440" x2="860.0" y2="446" stroke="black"/>
+<text x="860.0" y="466" text-anchor="middle" font-family="Times New Roman" font-size="14">320</text>
+<line x1="84" y1="440.0" x2="90" y2="440.0" stroke="black"/>
+<line x1="90" y1="440.0" x2="860" y2="440.0" stroke="#dddddd"/>
+<text x="80" y="445.0" text-anchor="end" font-family="Times New Roman" font-size="13">0.0</text>
+<line x1="84" y1="366.0" x2="90" y2="366.0" stroke="black"/>
+<line x1="90" y1="366.0" x2="860" y2="366.0" stroke="#dddddd"/>
+<text x="80" y="371.0" text-anchor="end" font-family="Times New Roman" font-size="13">217.4</text>
+<line x1="84" y1="292.0" x2="90" y2="292.0" stroke="black"/>
+<line x1="90" y1="292.0" x2="860" y2="292.0" stroke="#dddddd"/>
+<text x="80" y="297.0" text-anchor="end" font-family="Times New Roman" font-size="13">434.8</text>
+<line x1="84" y1="218.0" x2="90" y2="218.0" stroke="black"/>
+<line x1="90" y1="218.0" x2="860" y2="218.0" stroke="#dddddd"/>
+<text x="80" y="223.0" text-anchor="end" font-family="Times New Roman" font-size="13">652.3</text>
+<line x1="84" y1="144.0" x2="90" y2="144.0" stroke="black"/>
+<line x1="90" y1="144.0" x2="860" y2="144.0" stroke="#dddddd"/>
+<text x="80" y="149.0" text-anchor="end" font-family="Times New Roman" font-size="13">869.7</text>
+<line x1="84" y1="70.0" x2="90" y2="70.0" stroke="black"/>
+<line x1="90" y1="70.0" x2="860" y2="70.0" stroke="#dddddd"/>
+<text x="80" y="75.0" text-anchor="end" font-family="Times New Roman" font-size="13">1087.1</text>
+<circle cx="90.0" cy="437.1" r="4" fill="#2ca02c"/>
+<circle cx="99.7" cy="435.5" r="4" fill="#2ca02c"/>
+<circle cx="111.7" cy="430.9" r="4" fill="#2ca02c"/>
+<circle cx="135.9" cy="422.3" r="4" fill="#2ca02c"/>
+<circle cx="184.1" cy="405.6" r="4" fill="#2ca02c"/>
+<circle cx="280.7" cy="370.7" r="4" fill="#2ca02c"/>
+<circle cx="377.2" cy="335.0" r="4" fill="#2ca02c"/>
+<circle cx="473.8" cy="304.0" r="4" fill="#2ca02c"/>
+<circle cx="666.9" cy="231.4" r="4" fill="#2ca02c"/>
+<circle cx="860.0" cy="158.1" r="4" fill="#2ca02c"/>
+<polyline points="90.0,437.1 99.7,435.5 111.7,430.9 135.9,422.3 184.1,405.6 280.7,370.7 377.2,335.0 473.8,304.0 666.9,231.4 860.0,158.1" fill="none" stroke="#2ca02c" stroke-width="3"/>
+<line x1="670" y1="76" x2="694" y2="76" stroke="#2ca02c" stroke-width="3"/>
+<text x="702" y="81" font-family="Times New Roman" font-size="15">median</text>
+<circle cx="90.0" cy="436.5" r="4" fill="#d62728"/>
+<circle cx="99.7" cy="434.1" r="4" fill="#d62728"/>
+<circle cx="111.7" cy="429.5" r="4" fill="#d62728"/>
+<circle cx="135.9" cy="417.3" r="4" fill="#d62728"/>
+<circle cx="184.1" cy="400.8" r="4" fill="#d62728"/>
+<circle cx="280.7" cy="363.6" r="4" fill="#d62728"/>
+<circle cx="377.2" cy="319.7" r="4" fill="#d62728"/>
+<circle cx="473.8" cy="283.7" r="4" fill="#d62728"/>
+<circle cx="666.9" cy="208.3" r="4" fill="#d62728"/>
+<circle cx="860.0" cy="132.3" r="4" fill="#d62728"/>
+<polyline points="90.0,436.5 99.7,434.1 111.7,429.5 135.9,417.3 184.1,400.8 280.7,363.6 377.2,319.7 473.8,283.7 666.9,208.3 860.0,132.3" fill="none" stroke="#d62728" stroke-width="3"/>
+<line x1="670" y1="100" x2="694" y2="100" stroke="#d62728" stroke-width="3"/>
+<text x="702" y="105" font-family="Times New Roman" font-size="15">p95</text>
+<circle cx="90.0" cy="436.3" r="4" fill="#9467bd"/>
+<circle cx="99.7" cy="433.2" r="4" fill="#9467bd"/>
+<circle cx="111.7" cy="427.8" r="4" fill="#9467bd"/>
+<circle cx="135.9" cy="410.7" r="4" fill="#9467bd"/>
+<circle cx="184.1" cy="397.9" r="4" fill="#9467bd"/>
+<circle cx="280.7" cy="359.6" r="4" fill="#9467bd"/>
+<circle cx="377.2" cy="316.3" r="4" fill="#9467bd"/>
+<circle cx="473.8" cy="278.7" r="4" fill="#9467bd"/>
+<circle cx="666.9" cy="196.1" r="4" fill="#9467bd"/>
+<circle cx="860.0" cy="118.3" r="4" fill="#9467bd"/>
+<polyline points="90.0,436.3 99.7,433.2 111.7,427.8 135.9,410.7 184.1,397.9 280.7,359.6 377.2,316.3 473.8,278.7 666.9,196.1 860.0,118.3" fill="none" stroke="#9467bd" stroke-width="3"/>
+<line x1="670" y1="124" x2="694" y2="124" stroke="#9467bd" stroke-width="3"/>
+<text x="702" y="129" font-family="Times New Roman" font-size="15">p99</text>
+</svg>

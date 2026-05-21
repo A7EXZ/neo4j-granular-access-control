@@ -1,0 +1,40 @@
+[
+  {
+    "concurrency": 240,
+    "duration_seconds": 20.0,
+    "warmup_seconds": 5.0,
+    "elapsed_seconds": 20.850238386,
+    "total_requests": 5622,
+    "successful_requests": 5622,
+    "failed_requests": 0,
+    "success_rate_pct": 100.0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 269.63720490480915,
+    "mean_ms": 868.9053722813948,
+    "median_ms": 880.4611805001059,
+    "p95_ms": 943.7117182498923,
+    "p99_ms": 961.1285534899207,
+    "stddev_ms": 112.74452948829408,
+    "min_ms": 25.383207000231778,
+    "max_ms": 967.4308099997688
+  },
+  {
+    "concurrency": 320,
+    "duration_seconds": 20.0,
+    "warmup_seconds": 5.0,
+    "elapsed_seconds": 21.165995959000156,
+    "total_requests": 5720,
+    "successful_requests": 5720,
+    "failed_requests": 0,
+    "success_rate_pct": 100.0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 270.2447837125167,
+    "mean_ms": 1146.7671675652125,
+    "median_ms": 1172.070596499907,
+    "p95_ms": 1256.917952600088,
+    "p99_ms": 1274.2983125400633,
+    "stddev_ms": 164.0485482903855,
+    "min_ms": 39.29434600013337,
+    "max_ms": 1277.872557000137
+  }
+]

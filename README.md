@@ -1,23 +1,46 @@
-# Neo4j Security Proxy
+# Neo4j Granular Access Control Proxy
 
-Исследовательский прототип гранулярного контроля доступа для Neo4j на основе ReBAC/GBAC.
+Исследовательский прототип гранулярного контроля доступа для графовой СУБД Neo4j на основе ReBAC/GBAC. Прокси-сервис принимает Cypher-запросы, идентифицирует пользователя, анализирует запрос, подбирает политики доступа, переписывает запрос с учетом графовых паттернов безопасности и выполняет его через контролируемый контур.
 
-## Возможности MVP+
+Финальная версия использует Redis не только как брокер событий аудита, но и как брокер основного контура выполнения запросов: HTTP API помещает защищенный запрос в очередь, query worker выполняет его в Neo4j и возвращает результат через reply-очередь.
+
+## Возможности прототипа
 
 - переписывание Cypher-запросов с внедрением условий доступа;
 - получение политик из графа политик в Neo4j;
-- выполнение запросов через прокси-слой;
+- выполнение запросов через прокси-слой и Redis-backed request broker;
 - режим `dry_run` для просмотра переписанного запроса без выполнения;
 - классификация действий `READ`, `CREATE`, `UPDATE`, `DELETE`;
 - fail-closed поведение для неизвестных пользователей, неподдержанных конструкций и запросов без меток;
+- публикация событий аудита в брокер сообщений (`in_memory` или Redis);
+- выполнение запросов к Neo4j через брокер основного контура (`direct`, `in_memory` или Redis);
 - тестовый граф и набор из 35 сценариев для второго этапа дипломной работы;
-- benchmark прямого доступа к Neo4j и доступа через прокси.
+- benchmark прямого доступа к Neo4j и доступа через прокси;
+- HTTP load test с одновременными клиентами, RPS, error rate и latency percentiles.
+
+## Итоговые результаты экспериментов
+
+Основные воспроизводимые артефакты находятся в `artifacts/`.
+
+| Направление проверки | Результат |
+|---|---|
+| Функциональные и security-сценарии | 35 из 35 сценариев завершились ожидаемым результатом |
+| Performance benchmark | средний overhead прокси-слоя `1.66 %`, максимальный overhead `9.60 %` |
+| Scaling benchmark | проверено поведение на синтетических графах `small` и `medium` |
+| Redis-брокер основного контура | запрос проходит цепочку `FastAPI -> Redis request queue -> query worker -> Neo4j -> Redis reply queue` |
+| Нагрузочное тестирование полного контура | обработано `77747` HTTP-запросов, error rate `0 %` |
+| Лабораторная емкость по SLO | до `320` одновременных клиентов при `379.82 RPS`, `p95 = 904.19 мс`, `p99 = 945.31 мс` |
+| Стресс-зона | профиль `360` клиентов: `p95 = 1015.43 мс`, то есть выше SLO `1000 мс` |
+
+Итоговая SLO-сводка: `artifacts/performance_acceptance.md`.
+Полная таблица финального нагрузочного тестирования: `artifacts/request_broker_combined_load_test_summary.csv`.
+Графики и Markdown-отчет по финальному нагрузочному тестированию: `artifacts/request_broker_combined_load/`.
 
 ## Подготовка окружения
 
 ```bash
-git clone https://github.com/A7EXZ/neo4j-security-proxy.git
-cd neo4j-security-proxy
+git clone https://github.com/A7EXZ/neo4j-granular-access-control.git
+cd neo4j-granular-access-control
 python3 -m venv venv
 venv/bin/pip install -r requirements.txt
 ```
@@ -182,12 +205,109 @@ curl -X POST http://127.0.0.1:8000/api/v1/explain \
 
 Каждое решение доступа пишется в `artifacts/audit_log.csv`: пользователь, действие, решение, политики, hash запроса, число результатов и timings.
 
+По умолчанию события аудита проходят через in-memory очередь. Для проверки внешнего брокера событий можно использовать Redis:
+
+```bash
+EVENT_BROKER_BACKEND=redis
+EVENT_BROKER_URL=redis://localhost:6379/0
+EVENT_BROKER_QUEUE=neo4j.security.audit
+```
+
+Consumer событий:
+
+```bash
+venv/bin/python scripts/run_event_consumer.py
+```
+
+Статус брокера:
+
+```bash
+curl http://127.0.0.1:8000/api/v1/broker/status
+```
+
+## Redis-брокер основного контура
+
+Помимо очереди аудита прототип поддерживает брокер выполнения запросов к Neo4j. В этом режиме публичный API не обращается к Neo4j напрямую: после анализа и модификации Cypher прокси публикует execution job в Redis-очередь, worker забирает задание, выполняет запрос в Neo4j и возвращает результат через reply-очередь. Такой режим отделяет прием HTTP-запросов от контролируемого выполнения запросов к БД и позволяет ограничивать глубину очереди, число worker-ов и таймаут ожидания результата.
+
+Запуск API с Redis в основном контуре:
+
+```bash
+REQUEST_BROKER_BACKEND=redis \
+REQUEST_BROKER_URL=redis://localhost:6379/0 \
+REQUEST_BROKER_QUEUE=neo4j.security.requests \
+REQUEST_BROKER_WORKERS=4 \
+REQUEST_BROKER_EMBEDDED_WORKERS=True \
+REQUEST_BROKER_MAX_QUEUE=10000 \
+REQUEST_BROKER_TIMEOUT_SECONDS=10 \
+venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Для более строгой схемы с отдельным процессом worker API можно запустить без встроенных worker-ов:
+
+```bash
+REQUEST_BROKER_BACKEND=redis \
+REQUEST_BROKER_EMBEDDED_WORKERS=False \
+venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+А в другом терминале запустить исполнителей очереди:
+
+```bash
+venv/bin/python scripts/run_request_worker.py --workers 4
+```
+
+Для одновременной проверки Redis как брокера выполнения запросов и брокера аудита можно добавить:
+
+```bash
+EVENT_BROKER_BACKEND=redis \
+EVENT_BROKER_QUEUE=neo4j.security.audit
+```
+
+Статус `/api/v1/broker/status` возвращает две секции: `request_broker` для основного контура выполнения запросов и `audit_broker` для фоновой обработки событий аудита.
+
+## Нагрузочное тестирование
+
+HTTP load test выполняет запросы к публичному API прокси несколькими одновременными клиентами. Для финального эксперимента использовался полный контур: FastAPI, JWT-аутентификация, анализ и модификация Cypher, Redis-брокер выполнения запросов, query worker, Neo4j, Redis-брокер событий аудита и audit consumer.
+
+```bash
+venv/bin/python scripts/load_test.py \
+  --base-url http://127.0.0.1:8000 \
+  --concurrency-levels 1,5,10,20,40,80,120,160,240,320,360,400,480,640 \
+  --duration 15 \
+  --warmup 5 \
+  --output-prefix artifacts/request_broker_combined_load_test
+```
+
+Результаты:
+
+- `artifacts/request_broker_combined_load_test_summary.csv`;
+- `artifacts/request_broker_combined_load/`;
+- `artifacts/performance_acceptance.md`;
+- `artifacts/performance_slo_sensitivity.md`.
+
+Сгенерировать Markdown-отчет и графики можно так:
+
+```bash
+venv/bin/python scripts/generate_load_test_report.py \
+  --summary artifacts/request_broker_combined_load_test_summary.csv \
+  --output-dir artifacts/request_broker_combined_load
+
+venv/bin/python scripts/evaluate_performance_acceptance.py \
+  --summary artifacts/request_broker_combined_load_test_summary.csv
+
+venv/bin/python scripts/evaluate_slo_sensitivity.py \
+  --summary artifacts/request_broker_combined_load_test_summary.csv
+```
+
 ## Документы для диплома
 
 - `docs/testing_methodology.md` — методология и методика экспериментальной оценки;
+- `docs/load_testing.md` — методика HTTP-нагрузочного тестирования;
+- `docs/message_broker.md` — описание Redis-брокера основного контура и событий аудита;
 - `docs/lab_stand.md` — описание лабораторного стенда;
 - `docs/threat_model.md` — модель угроз;
 - `docs/formal_model.md` — формальная модель контроля доступа;
+- `docs/performance_acceptance_methodology.md` — обоснование перехода от процентного overhead к SLO-оценке;
 - `docs/traceability_matrix.md` — трассируемость требований;
 - `docs/diagrams.md` — Mermaid-диаграммы;
 - `docs/executive_summary.md` — краткая сводка экспериментального пакета;

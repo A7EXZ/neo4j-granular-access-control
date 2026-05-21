@@ -7,22 +7,37 @@ from app.config import settings
 from app.models.request_models import CypherQueryRequest, CypherQueryResponse
 from app.core.audit_logger import AuditLogger, query_hash, timestamp_utc
 from app.core.auth import resolve_user_id
+from app.core.event_broker import create_event_broker
 from app.core.policy_manager import PolicyManager
 from app.core.query_executor import QueryExecutor
 from app.core.query_rewriter import QueryRewriter
+from app.core.request_broker import (
+    RequestBrokerExecutionError,
+    RequestBrokerOverloaded,
+    RequestBrokerTimeout,
+    create_request_broker,
+)
 
 # Инициализация компонентов
 policy_manager = PolicyManager(settings)
 query_rewriter = QueryRewriter(policy_manager)
 query_executor = QueryExecutor(settings)
-audit_logger = AuditLogger()
+audit_logger = AuditLogger(settings.AUDIT_LOG_PATH)
+event_broker = create_event_broker(settings, audit_logger.log)
+request_broker = create_request_broker(settings, query_executor)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    yield
-    policy_manager.close()
-    query_executor.close()
+    await event_broker.start()
+    await request_broker.start()
+    try:
+        yield
+    finally:
+        await request_broker.stop()
+        await event_broker.stop()
+        policy_manager.close()
+        query_executor.close()
 
 
 app = FastAPI(title=settings.APP_NAME, lifespan=lifespan)
@@ -65,7 +80,7 @@ async def execute_cypher(
                 transformation_time_ms=transformation_time_ms,
             )
             if request.audit:
-                _write_audit_event(response, request.query)
+                await _publish_audit_event(response, request.query)
             return response
 
         records = []
@@ -74,10 +89,13 @@ async def execute_cypher(
         if not request.dry_run:
             execution_parameters = dict(request.parameters)
             execution_parameters["security_user_id"] = user_id
-            records, counters, execution_time_ms = query_executor.execute(
+            execution_result = await request_broker.execute(
                 rewrite_result.rewritten_query,
                 execution_parameters,
             )
+            records = execution_result.records
+            counters = execution_result.counters
+            execution_time_ms = execution_result.execution_time_ms
         
         response = CypherQueryResponse(
             original_query=request.query,
@@ -97,8 +115,14 @@ async def execute_cypher(
             execution_time_ms=execution_time_ms,
         )
         if request.audit:
-            _write_audit_event(response, request.query)
+            await _publish_audit_event(response, request.query)
         return response
+    except RequestBrokerOverloaded as e:
+        raise HTTPException(status_code=503, detail=str(e))
+    except RequestBrokerTimeout as e:
+        raise HTTPException(status_code=504, detail=str(e))
+    except RequestBrokerExecutionError as e:
+        raise HTTPException(status_code=500, detail=str(e))
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
@@ -112,6 +136,14 @@ async def explain_cypher(
     request.dry_run = True
     request.explain = True
     return await execute_cypher(request, x_user_id, authorization)
+
+
+@app.get("/api/v1/broker/status")
+async def broker_status():
+    return {
+        "audit_broker": event_broker.status(),
+        "request_broker": request_broker.status(),
+    }
 
 
 def _build_explanation(rewrite_result, request: CypherQueryRequest):
@@ -128,8 +160,8 @@ def _build_explanation(rewrite_result, request: CypherQueryRequest):
     }
 
 
-def _write_audit_event(response: CypherQueryResponse, query: str):
-    audit_logger.log(
+async def _publish_audit_event(response: CypherQueryResponse, query: str):
+    await event_broker.publish(
         {
             "timestamp": timestamp_utc(),
             "user_id": response.user_id,

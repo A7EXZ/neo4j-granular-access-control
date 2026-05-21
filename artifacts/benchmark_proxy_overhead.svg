@@ -2,36 +2,34 @@
 <style>text{font-family:Arial,sans-serif;font-size:14px;fill:#000}.title{font-size:22px;font-weight:bold}.axis{stroke:#777}.bar{fill:#2f80ed}.limit{stroke:#d33;stroke-dasharray:6 4}</style>
 <rect x="0" y="0" width="1200" height="520" fill="#fff"/>
 <text class="title" x="24" y="34">Накладные расходы прокси по сценариям</text>
-<line class="limit" x1="1120.0" y1="50" x2="1120.0" y2="490"/>
-<text x="1126.0" y="62">порог 20 %</text>
 <text x="20" y="89">alice_read_all</text>
-<rect x="260" y="70" width="1.0" height="28" fill="#2f80ed"/>
+<rect x="260" y="70" width="1.0" height="28" fill="#8e8e8e"/>
 <text x="269.0" y="89">-3.61%</text>
 <text x="20" y="129">boss_read_all</text>
-<rect x="260" y="110" width="92.9" height="28" fill="#2f80ed"/>
-<text x="360.9" y="129">2.16%</text>
+<rect x="260" y="110" width="193.5" height="28" fill="#2f80ed"/>
+<text x="461.5" y="129">2.16%</text>
 <text x="20" y="169">bob_read_personal</text>
-<rect x="260" y="150" width="61.9" height="28" fill="#2f80ed"/>
-<text x="329.9" y="169">1.44%</text>
+<rect x="260" y="150" width="129.0" height="28" fill="#2f80ed"/>
+<text x="397.0" y="169">1.44%</text>
 <text x="20" y="209">charlie_point_lookup_allowed</text>
-<rect x="260" y="190" width="1.3" height="28" fill="#2f80ed"/>
-<text x="269.3" y="209">0.03%</text>
+<rect x="260" y="190" width="2.7" height="28" fill="#2f80ed"/>
+<text x="270.7" y="209">0.03%</text>
 <text x="20" y="249">alice_point_lookup_denied</text>
-<rect x="260" y="230" width="412.8" height="28" fill="#2f80ed"/>
-<text x="680.8" y="249">9.60%</text>
+<rect x="260" y="230" width="860.0" height="28" fill="#2f80ed"/>
+<text x="1128.0" y="249">9.60%</text>
 <text x="20" y="289">unknown_read_denied</text>
-<rect x="260" y="270" width="1.0" height="28" fill="#2f80ed"/>
+<rect x="260" y="270" width="1.0" height="28" fill="#8e8e8e"/>
 <text x="269.0" y="289">-0.52%</text>
 <text x="20" y="329">boss_count_documents</text>
-<rect x="260" y="310" width="123.0" height="28" fill="#2f80ed"/>
-<text x="391.0" y="329">2.86%</text>
+<rect x="260" y="310" width="256.2" height="28" fill="#2f80ed"/>
+<text x="524.2" y="329">2.86%</text>
 <text x="20" y="369">bob_projected_ids</text>
-<rect x="260" y="350" width="57.6" height="28" fill="#2f80ed"/>
-<text x="325.6" y="369">1.34%</text>
+<rect x="260" y="350" width="120.0" height="28" fill="#2f80ed"/>
+<text x="388.0" y="369">1.34%</text>
 <text x="20" y="409">alice_technical_filter</text>
-<rect x="260" y="390" width="1.0" height="28" fill="#2f80ed"/>
+<rect x="260" y="390" width="1.0" height="28" fill="#8e8e8e"/>
 <text x="269.0" y="409">-0.73%</text>
 <text x="20" y="449">compliance_no_read_policy</text>
-<rect x="260" y="430" width="171.1" height="28" fill="#2f80ed"/>
-<text x="439.1" y="449">3.98%</text>
+<rect x="260" y="430" width="356.5" height="28" fill="#2f80ed"/>
+<text x="624.5" y="449">3.98%</text>
 </svg>

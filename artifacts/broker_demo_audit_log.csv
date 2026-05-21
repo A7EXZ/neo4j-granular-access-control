@@ -1,0 +1,3 @@
+timestamp,user_id,action,decision,status,target_labels,policies,query_hash,result_count,transformation_time_ms,execution_time_ms
+2026-05-18T22:35:07.596941+00:00,unknown_user,READ,deny,success,Document,,9ecd3a88cde880b5,0,917.887,172.783
+2026-05-18T22:35:08.560098+00:00,alice_it,READ,allow,success,Document,DeveloperProjectDocumentRead,9ecd3a88cde880b5,3,619.988,342.022
